@@ -1,9 +1,0 @@
----
-- name: install Git packages
-  homebrew:
-    name:
-      - git
-      - git-extras
-    state: latest
-  when: ansible_os_family == 'Darwin'
-  tags: git

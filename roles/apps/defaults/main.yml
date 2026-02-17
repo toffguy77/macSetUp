@@ -1,0 +1,50 @@
+---
+apps_dev:
+  - arc
+  - cursor
+  - jetbrains-toolbox
+  - visual-studio-code
+  - warp
+
+apps_productivity:
+  - obsidian
+  - raycast
+  - omnifocus
+
+apps_communication:
+  - telegram
+  - mattermost
+  - zoom
+
+apps_utils:
+  - bitwarden
+  - caffeine
+  - keka
+  - the-unarchiver
+  - onyx
+  - balenaetcher
+  - forklift
+  - marta
+
+apps_media:
+  - iina
+  - handbrake
+  - pixelmator-pro
+
+apps_cloud:
+  - yandex-disk
+
+apps_vpn: []
+
+apps_other:
+  - microsoft-office
+  - folx
+
+# App Store only (install manually or via `mas`):
+# - mindnode (mas install 1289197285)
+# - shadowrocket (App Store)
+# - keykey (App Store)
+
+apps_fonts:
+  - font-hack-nerd-font
+  - font-fira-code

@@ -1,0 +1,65 @@
+---
+cli_general:
+  - ack
+  - autoenv
+  - fzf
+  - htop
+  - ripgrep
+  - screen
+  - wget
+  - jq
+  - yq
+  - tree
+  - telnet
+  - ssh-copy-id
+  - pwgen
+  - httpie
+  - gh
+
+cli_networking:
+  - curl
+  - nmap
+  - netcat
+  - socat
+  - mtr
+  - dnsmasq
+  - tinyproxy
+  - wireshark
+  - tcpdump
+  - wireguard-tools
+
+cli_media:
+  - ffmpeg
+  - imagemagick
+
+cli_security:
+  - gnupg
+  - trivy
+  - pre-commit
+
+cli_build:
+  - cmake
+  - ninja
+  - make
+  - automake
+
+cli_editors:
+  - neovim
+  - vim
+
+cli_vcs:
+  - git
+  - git-extras
+
+cli_runtime:
+  - node
+
+cli_containers:
+  - podman-compose
+  - helm
+  - kubernetes-cli
+  - kustomize
+  - skaffold
+  - kind
+  - k9s
+  - minikube

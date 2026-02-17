@@ -1,0 +1,27 @@
+---
+- name: Get list of installed casks
+  command: brew list --cask
+  register: installed_casks
+  changed_when: false
+  tags: apps
+
+- name: Install cask application
+  homebrew_cask:
+    name: "{{ item }}"
+    state: present
+    accept_external_apps: true
+  loop: >-
+    {{
+      apps_dev +
+      apps_productivity +
+      apps_communication +
+      apps_utils +
+      apps_media +
+      apps_cloud +
+      apps_vpn +
+      apps_other +
+      apps_fonts
+    }}
+  when: item not in installed_casks.stdout_lines
+  ignore_errors: true
+  tags: apps

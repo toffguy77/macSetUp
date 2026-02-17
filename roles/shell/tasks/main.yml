@@ -1,0 +1,41 @@
+---
+- name: Install Zsh
+  homebrew:
+    name:
+      - zsh
+      - zsh-syntax-highlighting
+    state: present
+  tags: shell
+
+- name: Verify zsh is default shell
+  command: "dscl . -read /Users/{{ username }} UserShell"
+  register: current_shell
+  changed_when: false
+  failed_when: false
+  tags: shell
+
+- name: Warn if zsh is not default shell
+  debug:
+    msg: "Current shell is {{ current_shell.stdout }}. Run 'chsh -s {{ homebrew_prefix }}/bin/zsh' manually to switch."
+  when: "'zsh' not in current_shell.stdout"
+  tags: shell
+
+- name: Deploy zshrc
+  template:
+    src: zshrc.j2
+    dest: "{{ user_home }}/.zshrc"
+  tags: shell
+
+- name: Create Zinit directory
+  file:
+    path: "{{ user_home }}/.local/share/zinit/zinit.git"
+    state: directory
+    mode: '0755'
+  tags: shell
+
+- name: Install Zinit
+  git:
+    repo: https://github.com/zdharma-continuum/zinit.git
+    dest: "{{ user_home }}/.local/share/zinit/zinit.git"
+    depth: 1
+  tags: shell

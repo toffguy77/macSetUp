@@ -1,0 +1,20 @@
+---
+macos_defaults:
+  # Screenshots
+  - { domain: com.apple.screencapture, key: location, value: "{{ user_home }}/Desktop/Screenshots", type: string }
+
+  # Finder
+  - { domain: com.apple.finder, key: AppleShowAllFiles, value: "true", type: string }
+  - { domain: com.apple.finder, key: ShowPathbar, value: "true", type: string }
+  - { domain: com.apple.finder, key: _FXShowPosixPathInTitle, value: "true", type: string }
+
+  # Dock
+  - { domain: com.apple.dock, key: autohide-time-modifier, value: "0.2", type: float }
+
+  # Keyboard
+  - { domain: NSGlobalDomain, key: ApplePressAndHoldEnabled, value: "false", type: string }
+  - { domain: NSGlobalDomain, key: KeyRepeat, value: "2", type: int }
+  - { domain: NSGlobalDomain, key: InitialKeyRepeat, value: "15", type: int }
+
+  # Autocorrect
+  - { domain: NSGlobalDomain, key: NSAutomaticSpellingCorrectionEnabled, value: "false", type: string }

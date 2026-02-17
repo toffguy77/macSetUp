@@ -1,9 +1,5 @@
 ---
 - name: Update Homebrew
-  command: brew update
-  when: ansible_os_family == 'Darwin'
-  register: update_result
-  tags:
-    - common
-    - macos
-
+  homebrew:
+    update_homebrew: true
+  tags: homebrew

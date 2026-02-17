@@ -1,12 +1,11 @@
 ---
 - hosts: local
   roles:
-    - homebrew
-    - common
-    - dev
-    - tmux
-    - git
-    - zsh
-    - golang
-    - python
-
+    - { role: homebrew, tags: homebrew }
+    - { role: system, tags: system }
+    - { role: apps, tags: apps }
+    - { role: cli_tools, tags: cli_tools }
+    - { role: golang, tags: golang }
+    - { role: python, tags: python }
+    - { role: tmux, tags: tmux }
+    - { role: shell, tags: shell }

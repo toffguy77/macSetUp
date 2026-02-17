@@ -1,0 +1,8 @@
+---
+- name: Restart Finder
+  command: killall Finder
+  ignore_errors: true
+
+- name: Restart Dock
+  command: killall Dock
+  ignore_errors: true

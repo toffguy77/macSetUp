@@ -1,0 +1,44 @@
+---
+- name: Check if Xcode Command Line Tools are installed
+  command: /usr/bin/xcode-select -p
+  register: xcode_check
+  failed_when: false
+  changed_when: false
+  tags: system
+
+- name: Install Xcode Command Line Tools
+  command: /usr/bin/xcode-select --install
+  when: xcode_check.rc != 0
+  failed_when: false
+  changed_when: true
+  tags: system
+
+- name: Install Rosetta 2 (Apple Silicon)
+  command: /usr/sbin/softwareupdate --install-rosetta --agree-to-license
+  register: rosetta
+  failed_when:
+    - rosetta.rc != 0
+    - '"Installing Rosetta 2 on this system is not supported" not in rosetta.stdout'
+  changed_when: rosetta.rc == 0
+  when: ansible_facts['machine'] == 'arm64'
+  tags: system
+
+- name: Create screenshots directory
+  file:
+    path: "{{ user_home }}/Desktop/Screenshots"
+    state: directory
+  tags: system
+
+- name: Configure macOS defaults
+  community.general.osx_defaults:
+    domain: "{{ item.domain }}"
+    key: "{{ item.key }}"
+    value: "{{ item.value }}"
+    type: "{{ item.type }}"
+  loop: "{{ macos_defaults }}"
+  loop_control:
+    label: "{{ item.domain }}.{{ item.key }}"
+  notify:
+    - Restart Finder
+    - Restart Dock
+  tags: system

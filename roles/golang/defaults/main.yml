@@ -1,0 +1,10 @@
+---
+golang_packages:
+  - go
+  - golangci-lint
+  - govulncheck
+  - gci
+  - vgo
+
+golang_tools:
+  - golang.org/x/tools/...@latest

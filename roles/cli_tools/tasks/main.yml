@@ -1,0 +1,25 @@
+---
+- name: Get list of installed formulae
+  command: brew list --formula
+  register: installed_formulae
+  changed_when: false
+  tags: cli_tools
+
+- name: Install CLI tool
+  homebrew:
+    name: "{{ item }}"
+    state: present
+  loop: >-
+    {{
+      cli_general +
+      cli_networking +
+      cli_media +
+      cli_security +
+      cli_build +
+      cli_editors +
+      cli_vcs +
+      cli_runtime +
+      cli_containers
+    }}
+  when: item not in installed_formulae.stdout_lines
+  tags: cli_tools

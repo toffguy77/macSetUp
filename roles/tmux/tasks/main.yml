@@ -1,29 +1,25 @@
 ---
 - name: Install tmux
   homebrew:
-    name:
-      - tmux
-    state: latest
-  when: ansible_os_family == 'Darwin'
+    name: tmux
+    state: present
   tags: tmux
-  register: tmux_install_result
 
-- name: Add tmux.conf
-  copy: src=tmux.conf dest=~/.tmux.conf
+- name: Copy tmux configuration
+  copy:
+    src: tmux.conf
+    dest: "{{ user_home }}/.tmux.conf"
   tags: tmux
-  register: tmux_conf_result
 
-- name: Add .tmux plugins directory
+- name: Create tmux plugins directory
   file:
-    name: ~/.tmux/plugins
+    path: "{{ user_home }}/.tmux/plugins"
     state: directory
-    recurse: yes
+    recurse: true
   tags: tmux
-  register: tmux_plugins_dir_result
 
-- name: Add tmux plugin manager
+- name: Install Tmux Plugin Manager
   git:
     repo: https://github.com/tmux-plugins/tpm.git
-    dest: ~/.tmux/plugins/tpm
+    dest: "{{ user_home }}/.tmux/plugins/tpm"
   tags: tmux
-  register: tmux_plugin_manager_result

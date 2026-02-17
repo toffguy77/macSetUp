@@ -1,0 +1,4 @@
+---
+homebrew_prefix: "{{ '/opt/homebrew' if ansible_facts['machine'] == 'arm64' else '/usr/local' }}"
+user_home: "{{ ansible_facts['env']['HOME'] }}"
+username: "{{ ansible_facts['env']['USER'] }}"

@@ -1,0 +1,53 @@
+# Enable Powerlevel10k instant prompt
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+# Homebrew (auto-detect Intel vs Apple Silicon)
+if [[ -f /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+elif [[ -f /usr/local/bin/brew ]]; then
+  eval "$(/usr/local/bin/brew shellenv)"
+fi
+
+# Autoenv
+[[ -f "$(brew --prefix autoenv)/activate.sh" ]] && source "$(brew --prefix autoenv)/activate.sh"
+
+# Go
+export GOPATH="{{ user_home }}/src/go"
+export PATH="$PATH:$GOPATH/bin"
+
+# Aliases
+alias docker=podman
+alias ll='ls -lah'
+
+# Locale
+export LANG=en_US.UTF-8
+
+# FZF
+[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+# Key bindings
+bindkey '[D' backward-word
+bindkey '[C' forward-word
+
+# Completions
+autoload -U +X bashcompinit && bashcompinit
+autoload -Uz compinit && compinit
+
+# Zinit
+source "${HOME}/.local/share/zinit/zinit.git/zinit.zsh"
+
+# Zinit plugins
+zinit light zsh-users/zsh-autosuggestions
+zinit light zdharma-continuum/fast-syntax-highlighting
+zinit light zsh-users/zsh-completions
+zinit snippet https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/plugins/git/git.plugin.zsh
+zinit ice depth=1; zinit light romkatv/powerlevel10k
+
+# Zsh options
+setopt autocd
+setopt correct
+
+# Powerlevel10k
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
