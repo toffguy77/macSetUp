@@ -34,6 +34,7 @@ cli_media:
 
 cli_security:
   - gnupg
+  - age          # хранилища секретов thatVPC и family-routers (vault/*.age)
   - trivy
   - pre-commit
 
