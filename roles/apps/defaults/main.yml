@@ -1,8 +1,10 @@
 ---
 apps_dev:
   - arc
+  - claude-code
   - cursor
   - jetbrains-toolbox
+  - kiro
   - visual-studio-code
   - warp
 
@@ -18,7 +20,6 @@ apps_communication:
 
 apps_utils:
   - bitwarden
-  - caffeine
   - keka
   - the-unarchiver
   - onyx
@@ -29,7 +30,6 @@ apps_utils:
 apps_media:
   - iina
   - handbrake
-  - pixelmator-pro
 
 apps_cloud:
   - yandex-disk
@@ -37,7 +37,6 @@ apps_cloud:
 apps_vpn: []
 
 apps_other:
-  - microsoft-office
   - folx
 
 # App Store only (install manually or via `mas`):

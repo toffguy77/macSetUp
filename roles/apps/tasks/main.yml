@@ -10,6 +10,7 @@
     name: "{{ item }}"
     state: present
     accept_external_apps: true
+    sudo_password: "{{ ansible_become_password | default(omit) }}"
   loop: >-
     {{
       apps_dev +
