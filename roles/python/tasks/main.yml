@@ -4,3 +4,12 @@
     name: "{{ python_packages }}"
     state: present
   tags: python
+
+- name: Pip packages for the python3 from PATH (thatInfra tests need jinja2)
+  ansible.builtin.command: >-
+    {{ homebrew_prefix }}/bin/python3 -m pip install
+    --break-system-packages {{ item }}
+  loop: "{{ python_pip_packages }}"
+  register: python_pip
+  changed_when: "'Successfully installed' in python_pip.stdout"
+  tags: [python, python_pip]

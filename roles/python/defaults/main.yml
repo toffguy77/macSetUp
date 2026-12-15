@@ -5,3 +5,11 @@ python_packages:
   - pypy
   - pyenv
   - uv
+
+# Пакеты pip для python3 из PATH (Homebrew). thatInfra/`check.sh` гоняет тесты
+# thatVPC этим интерпретатором: шаблоны jinja2, движок — cryptography.
+# Homebrew-python «externally managed», простой pip install отказывает —
+# поэтому --break-system-packages (так же на машине уже стоит cryptography).
+python_pip_packages:
+  - jinja2
+  - cryptography

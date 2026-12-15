@@ -16,6 +16,7 @@
       cli_media +
       cli_security +
       cli_build +
+      cli_gnu +
       cli_editors +
       cli_vcs +
       cli_runtime +

@@ -44,6 +44,10 @@ cli_build:
   - make
   - automake
 
+cli_gnu:
+  - coreutils   # GNU stat/date/… для тестов thatVPC из thatInfra на Mac:
+  - gnu-sed     # check.sh подставляет их gnubin в PATH только на время прогона
+
 cli_editors:
   - neovim
   - vim
